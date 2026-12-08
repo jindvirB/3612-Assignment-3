@@ -1,13 +1,6 @@
-const fs = require("fs")
-const path = require("path")
+const helper = require("./helper.cjs")
+const artists = helper.loadJson("artists.json")
 
-const artistsPath = path.join(__dirname, "../data", "artists.json")
-const artistsJson = fs.readFileSync(artistsPath, "utf-8")
-const artists = JSON.parse(artistsJson)
-
-const jsonMessage = (msg) => { 
-    return { message : msg }; 
-}
 
 const handleAllArtists = (app) => {
     app.get("/api/artists", (req, resp) => {
@@ -23,7 +16,7 @@ const handleArtistsCountrySearch = (app) => {
         if (matches.length > 0) {
             resp.json(matches)
         } else {
-            resp.json(jsonMessage(`No country matches found for ${countryToMatch}`))
+            resp.json(helper.jsonMessage(`No country matches found for ${countryToMatch}`))
     }
     })
 }
