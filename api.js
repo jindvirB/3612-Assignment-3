@@ -1,4 +1,7 @@
-const http = require("http")
+const express = require("express")
+const app = express()
+
+
 const fs = require("fs")
 const path = require("path")
 
@@ -14,14 +17,13 @@ const artists = JSON.parse(artistsJson)
 const galleries = JSON.parse(galleriesJson)
 const paintings = JSON.parse(paintingsJson)
 
-const server = http.createServer((request, response) => {
-    console.log("request from " + request.url); 
-    response.writeHead(200, {"Content-Type": "text/plain"}); 
-    response.write("Hello to our first node.js application\n"); 
-    response.end(); 
+
+app.get("/", (req, resp) => {
+    console.log("request from " + req.url)
+    resp.status(200).type('text').send('OK')
 })
 
-const port = 8080; 
-server.listen(port); 
-
-console.log("Server running at port=" + port);  
+let port = 8080; 
+app.listen(port, () => { 
+    console.log("Server running at port= " + port); 
+})
