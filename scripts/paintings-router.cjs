@@ -10,7 +10,7 @@ const handleAllPaintings = (app) => {
 const handlePaintingId = (app) => {
     app.get("/api/paintings/:id", (req, resp) => {
             const idToMatch = req.params.id
-            const matches = paintings.filter(a => a.paintingID == idToMatch)
+            const matches = paintings.filter(p => p.paintingID == idToMatch)
             
             if (matches.length > 0) {
                 resp.json(matches)
@@ -23,7 +23,7 @@ const handlePaintingId = (app) => {
 const handlePaintingsGallerySearch = (app) => {
     app.get("/api/paintings/gallery/:id", (req, resp) => {
             const galleryToMatch = req.params.id
-            const matches = paintings.filter(a => a.gallery.galleryID == galleryToMatch)
+            const matches = paintings.filter(p => p.gallery.galleryID == galleryToMatch)
             
             if (matches.length > 0) {
                 resp.json(matches)
@@ -36,7 +36,7 @@ const handlePaintingsGallerySearch = (app) => {
 const handlePaintingsArtistSearch = (app) => {
     app.get("/api/paintings/artist/:id", (req, resp) => {
             const artistToMatch = req.params.id
-            const matches = paintings.filter(a => a.artist.artistID == artistToMatch)
+            const matches = paintings.filter(p => p.artist.artistID == artistToMatch)
             
             if (matches.length > 0) {
                 resp.json(matches)
@@ -50,7 +50,7 @@ const handlePaintingsYearSearch = (app) => {
     app.get("/api/paintings/year/:min/:max", (req, resp) => {
             const minYear = req.params.min
             const maxYear = req.params.max
-            const matches = paintings.filter(a => a.yearOfWork > minYear && a.yearOfWork < maxYear)
+            const matches = paintings.filter(p => p.yearOfWork > minYear && p.yearOfWork < maxYear)
             
             if (matches.length > 0) {
                 resp.json(matches)
@@ -63,7 +63,7 @@ const handlePaintingsYearSearch = (app) => {
 const handlePaintingsTitleSearch = (app) => {
     app.get("/api/paintings/title/:text", (req, resp) => {
             const titleSubString = req.params.text.toLowerCase()
-            const matches = paintings.filter(a => a.title.toLowerCase().includes(titleSubString))
+            const matches = paintings.filter(p => p.title.toLowerCase().includes(titleSubString))
             
             if (matches.length > 0) {
                 resp.json(matches)
@@ -76,7 +76,7 @@ const handlePaintingsTitleSearch = (app) => {
 const handlePaintingsColorSearch = (app) => {
     app.get("/api/paintings/color/:name", (req, resp) => {
             const colorName = req.params.name.toLowerCase()
-            const matches = paintings.filter(a => a.details.annotation.dominantColors.some(c => c.name.toLowerCase() === colorName))
+            const matches = paintings.filter(p => p.details.annotation.dominantColors.some(c => c.name.toLowerCase() === colorName))
             
             if (matches.length > 0) {
                 resp.json(matches)

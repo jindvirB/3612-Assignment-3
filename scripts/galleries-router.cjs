@@ -10,7 +10,7 @@ const handleAllGalleries = (app) => {
 const handleGalleriesCountrySearch = (app) => {
     app.get("/api/galleries/:country", (req, resp) => {
         const countryToMatch = req.params.country.toLowerCase()
-        const matches = galleries.filter(a => a.GalleryCountry.toLowerCase() === countryToMatch)
+        const matches = galleries.filter(g => g.GalleryCountry.toLowerCase() === countryToMatch)
         
         if (matches.length > 0) {
             resp.json(matches)
